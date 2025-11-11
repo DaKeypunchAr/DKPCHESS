@@ -1,0 +1,12 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1762884184
+board.gd::GDScript::3948301347469792085::1762884102::0::1::::<>Node<><>0<>0<><>::
+chess.gd::GDScript::5323943481418857376::1762884102::0::1::::<>Node2D<><>0<>0<><>::
+chess.tscn::PackedScene::7302548101133828973::1762884102::0::1::::<><><>0<>0<><>::uid://ch37tooohkyb5::::res://chess.gd<>uid://rmb63yu81t45::::res://assets/chessbg.png<>uid://dhgcq00577t86::::res://Pieces.tscn
+global.gd::GDScript::1063078862587671473::1762884102::0::1::::<>Node<><>0<>0<><>::
+icon.svg::CompressedTexture2D::903610701647338124::1762884101::1762884102::1::::<><><>0<>0<>95ba233dc5c54e205cdd50b7f870ae49<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+pieces.gd::GDScript::5793333074878428108::1762884102::0::1::::<>Sprite2D<><>0<>0<><>::
+Pieces.tscn::PackedScene::7663121582868870093::1762884102::0::1::::<><><>0<>0<><>::uid://cosll4263nkgq::::res://pieces.gd<>uid://dla0monxxnkhm::::res://assets/ChessPiecesSpriteSheet.png<>uid://bwit7f75t1l8h::::res://board.gd
+::res://assets/::1762884102
+chessbg.png::CompressedTexture2D::1218100460182048548::1762884102::1762884102::1::::<><><>0<>0<>9d81a1aade8abbf6f0ee9fe3214841e6<>res://.godot/imported/chessbg.png-9698a6a256da5645a6eecd4747638c5b.ctex::
+ChessPiecesSpriteSheet.png::CompressedTexture2D::7932879441929312410::1762884102::1762884102::1::::<><><>0<>0<>9669321f425bee82372ee3a5894e358f<>res://.godot/imported/ChessPiecesSpriteSheet.png-3abc54eb5b0fb921eff5778dc73a5944.ctex::

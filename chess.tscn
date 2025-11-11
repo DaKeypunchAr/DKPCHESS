@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcbn5u01yt7gj"]
+
+[ext_resource type="Script" uid="uid://ch37tooohkyb5" path="res://chess.gd" id="1_r1ws2"]
+[ext_resource type="Texture2D" uid="uid://rmb63yu81t45" path="res://assets/chessbg.png" id="2_33xsb"]
+[ext_resource type="PackedScene" uid="uid://dhgcq00577t86" path="res://Pieces.tscn" id="2_ycel0"]
+
+[node name="Chess" type="Node2D"]
+script = ExtResource("1_r1ws2")
+PIECE_SCENE = ExtResource("2_ycel0")
+
+[node name="Chessbg" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(109, 87)
+texture = ExtResource("2_33xsb")
