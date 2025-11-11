@@ -2,40 +2,35 @@ extends Node2D
 
 @export var PIECE_SCENE : PackedScene;
 
+var instantiated_pieces: Array = [];
+
 func _ready() -> void:
 	# setup background
 	$Chessbg.scale.x = Global.BLOCK_SIZE;
 	$Chessbg.scale.y = Global.BLOCK_SIZE;
-	$Chessbg.position = Vector2(Global.WINDOW_SIZE/2, Global.WINDOW_SIZE/2);
+	$Chessbg.position = Vector2(Global.WINDOW_SIZE/2.0, Global.WINDOW_SIZE/2.0);
+
+	reload_board();
+
+func try_move(move: Global.Move):
+	$Board.update_board(move);
+	reload_board();
+
+func reload_board() -> void:
+	for piece in instantiated_pieces:
+		piece.queue_free();
 	
-	# setup pieces
-	for x in range(0, 8):
-		var black_pawn = PIECE_SCENE.instantiate();
-		var white_pawn = PIECE_SCENE.instantiate();
-		
-		black_pawn.setup_piece(Vector2i(x, 6), Global.Piece.PAWN, false);
-		white_pawn.setup_piece(Vector2i(x, 1), Global.Piece.PAWN, true);
-		
-		add_child(black_pawn);
-		add_child(white_pawn);
+	instantiated_pieces = []
 	
-	var home_row = [
-		Global.Piece.ROOK,
-		Global.Piece.KNIGHT,
-		Global.Piece.BISHOP,
-		Global.Piece.QUEEN,
-		Global.Piece.KING,
-		Global.Piece.BISHOP,
-		Global.Piece.KNIGHT,
-		Global.Piece.ROOK
-	];
-	
-	for x in range(0, 8):
-		var black_piece = PIECE_SCENE.instantiate();
-		var white_piece = PIECE_SCENE.instantiate();
+	var i := 0;
+	for piece in $Board.board:
+		var type: Global.Piece = piece.piece_type;
 		
-		black_piece.setup_piece(Vector2i(x, 7), home_row[x], false);
-		white_piece.setup_piece(Vector2i(x, 0), home_row[x], true);
+		if type != Global.Piece.EMPTY:
+			var instance := PIECE_SCENE.instantiate();
+			instance.setup_piece(Vector2i(i % 8, int(i / 8.0)), type, piece.white);
+			instance.try_move.connect(try_move);
+			add_child(instance);
+			instantiated_pieces.push_back(instance);
 		
-		add_child(black_piece);
-		add_child(white_piece);
+		i = i + 1;

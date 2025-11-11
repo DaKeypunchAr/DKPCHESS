@@ -1,11 +1,12 @@
 extends Sprite2D
 
+signal try_move(move: Global.Move);
 var location: Vector2i;
 
 func _ready() -> void:
-	const SPRITE_SIZE = 16;
-	var scale = Global.BLOCK_SIZE / SPRITE_SIZE;
-	self.scale = Vector2(scale, scale);
+	const SPRITE_SIZE = 16.0;
+	var s := Global.BLOCK_SIZE / SPRITE_SIZE;
+	self.scale = Vector2(s, s);
 
 func setup_piece(pos: Vector2i, type: Global.Piece, white: bool) -> void:
 	setup_position(pos);
@@ -50,7 +51,7 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	mouse_in = false;
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if mouse_in and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and not Global.already_tracking:
 		track_mouse = true;
 		Global.already_tracking = true;
@@ -59,4 +60,8 @@ func _physics_process(delta: float) -> void:
 		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			track_mouse = false
 			Global.already_tracking = false;
-			setup_position(Vector2i(self.position.x / Global.BLOCK_SIZE, 8 - self.position.y / Global.BLOCK_SIZE));
+			var end_pos := Vector2i(int(self.position.x / Global.BLOCK_SIZE), 7 - int(self.position.y / Global.BLOCK_SIZE));
+			if end_pos != location:
+				try_move.emit(Global.Move.new(location.y * 8 + location.x, end_pos.y * 8 + end_pos.x));
+			else:
+				setup_position(location);

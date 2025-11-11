@@ -1,8 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://dhgcq00577t86"]
+[gd_scene load_steps=11 format=3 uid="uid://dhgcq00577t86"]
 
 [ext_resource type="Script" uid="uid://cosll4263nkgq" path="res://pieces.gd" id="1_24c5s"]
 [ext_resource type="Texture2D" uid="uid://dla0monxxnkhm" path="res://assets/ChessPiecesSpriteSheet.png" id="2_mhbdt"]
-[ext_resource type="Script" uid="uid://bwit7f75t1l8h" path="res://board.gd" id="3_r81br"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r81br"]
 atlas = ExtResource("2_mhbdt")
@@ -99,9 +98,6 @@ animation = &"empty"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("RectangleShape2D_mhbdt")
-
-[node name="Board" type="Node" parent="."]
-script = ExtResource("3_r81br")
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]
